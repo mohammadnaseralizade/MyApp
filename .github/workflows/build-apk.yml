@@ -17,11 +17,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Setup Java 21
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
-          java-version: '21'
+          java-version: '17'
 
       - name: Prepare Web Directory
         run: |
@@ -41,11 +41,21 @@ jobs:
           npx cap add android
           npx cap sync
 
+      - name: Force Java 17 in Gradle
+        run: |
+          # جایگزینی نسخه ۲۱ با ۱۷ در فایل تنظیمات Capacitor
+          sed -i 's/JavaVersion.VERSION_21/JavaVersion.VERSION_17/g' android/capacitor-cordova-android-plugins/build.gradle || true
+          sed -i 's/JavaVersion.VERSION_21/JavaVersion.VERSION_17/g' android/app/capacitor.build.gradle || true
+          
+          # اضافه کردن تنظیمات به gradle.properties
+          echo "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8" >> android/gradle.properties
+          echo "android.useAndroidX=true" >> android/gradle.properties
+
       - name: Build APK with Gradle
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
