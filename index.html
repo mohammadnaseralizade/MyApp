@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مرکز خدمات و منابع NA</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8f0ec;
+  --card:#ffffff;
+  --tx:#1a2b3c;
+  --mu:#5a6a7a;
+  --pr:#1dbf8a;
+  --pr2:#0f9d6e;
+  --bd:#c5d5cc;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0d1210;
+    --card:#1a2420;
+    --tx:#e8eef4;
+    --mu:#8a9aab;
+    --pr:#2ee6a8;
+    --pr2:#1dbf8a;
+    --bd:#2a3530;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0d1210;
+  --card:#1a2420;
+  --tx:#e8eef4;
+  --mu:#8a9aab;
+  --pr:#2ee6a8;
+  --pr2:#1dbf8a;
+  --bd:#2a3530;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+body{
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--tx);
+  line-height:1.8;
+  min-height:100vh;
+  background-image: radial-gradient(circle at 20% 20%, rgba(29,191,138,.08) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(108,92,231,.06) 0%, transparent 50%);
+}
+header{
+  background:linear-gradient(145deg,#0b8a5e,#1dbf8a 50%,#2ee6a8);
+  color:#fff;
+  padding:24px 18px 34px;
+  border-radius:0 0 32px 32px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(15,157,110,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  position:relative;
+}
+header::after{
+  content:'';
+  position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);
+  width:60px;height:6px;border-radius:3px;
+  background:rgba(255,255,255,.35);
+}
+header h1{font-size:1.3rem;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+header p{font-size:.88rem;opacity:.92;margin-top:4px}
+.tools{display:flex;gap:8px;justify-content:flex-start;margin-bottom:12px}
+.tools button{
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:14px;padding:6px 12px;font:inherit;cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.15);
+  backdrop-filter:blur(6px);
+}
+main{max-width:720px;margin:-20px auto 40px;padding:0 14px}
+
+/* ========== دکمه‌های سه‌بعدی ========== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;perspective:800px}
+.tile{
+  border:none;
+  border-radius:22px;
+  padding:20px 12px;
+  text-align:center;
+  cursor:pointer;
+  font:inherit;
+  color:#fff;
+  display:block;
+  position:relative;
+  transition: transform .15s ease, box-shadow .15s ease;
+  transform-style:preserve-3d;
+  box-shadow:
+    0 10px 0 rgba(0,0,0,.18),
+    0 14px 28px rgba(0,0,0,.18),
+    inset 0 2px 0 rgba(255,255,255,.35),
+    inset 0 -3px 8px rgba(0,0,0,.12);
+}
+.tile:active{
+  transform:translateY(6px);
+  box-shadow:
+    0 4px 0 rgba(0,0,0,.18),
+    0 6px 14px rgba(0,0,0,.15),
+    inset 0 2px 0 rgba(255,255,255,.25),
+    inset 0 -2px 6px rgba(0,0,0,.15);
+}
+.tile span{
+  font-size:2.1rem;
+  display:block;
+  margin-bottom:6px;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));
+  transform:translateZ(20px);
+}
+.tile b{
+  font-size:.9rem;
+  font-weight:800;
+  text-shadow:0 2px 4px rgba(0,0,0,.25);
+  letter-spacing:-.2px;
+}
+
+/* رنگ‌های سه‌بعدی با لایه تیره پایین */
+.tile.c1{background:linear-gradient(165deg,#00e6b8 0%,#00b894 60%,#009e7a 100%)}
+.tile.c2{background:linear-gradient(165deg,#a29bfe 0%,#6c5ce7 60%,#5a4bd1 100%)}
+.tile.c3{background:linear-gradient(165deg,#74b9ff 0%,#0984e3 60%,#0670c2 100%)}
+.tile.c4{background:linear-gradient(165deg,#fab1a0 0%,#e17055 60%,#d05a3e 100%)}
+.tile.c5{background:linear-gradient(165deg,#55efc4 0%,#00b894 60%,#00a07e 100%)}
+.tile.c6{background:linear-gradient(165deg,#fd79a8 0%,#e84393 60%,#d63384 100%)}
+.tile.c7{background:linear-gradient(165deg,#ffeaa7 0%,#fdcb6e 55%,#e17055 100%);color:#5d3a00}
+.tile.c7 b{color:#5d3a00;text-shadow:0 1px 2px rgba(255,255,255,.4)}
+.tile.c8{background:linear-gradient(165deg,#dfe6e9 0%,#636e72 55%,#2d3436 100%)}
+.tile.c9{background:linear-gradient(165deg,#81ecec 0%,#00cec9 60%,#00b5b0 100%)}
+.tile.c10{background:linear-gradient(165deg,#a29bfe 0%,#6c5ce7 40%,#00cec9 100%)}
+.tile.c11{background:linear-gradient(165deg,#ffeaa7 0%,#fdcb6e 50%,#f9a825 100%);color:#5d3a00}
+.tile.c11 b{color:#5d3a00;text-shadow:0 1px 2px rgba(255,255,255,.4)}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.6);
+  white-space:pre-line;word-break:break-word;
+}
+.card h3{font-size:1.05rem;color:var(--pr);margin-bottom:6px}
+.btn{
+  background:linear-gradient(165deg,#2ee6a8,#1dbf8a 60%,#0f9d6e);
+  color:#fff;border:0;border-radius:14px;padding:11px 18px;font:inherit;cursor:pointer;
+  display:inline-block;margin:4px 0;
+  box-shadow:0 6px 0 #0b7a56, 0 8px 16px rgba(15,157,110,.3);
+  font-weight:700;
+  transition:transform .12s, box-shadow .12s;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0b7a56, 0 4px 10px rgba(15,157,110,.25)}
+.btn.sec{
+  background:transparent;color:var(--pr);
+  border:2px solid var(--pr);
+  box-shadow:0 4px 0 rgba(29,191,138,.25);
+}
+.btn.sec:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(29,191,138,.25)}
+.back{margin:16px 0 12px}
+input,select,textarea{font:inherit;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);border-radius:14px;padding:10px 14px;width:100%;box-shadow:inset 0 2px 6px rgba(0,0,0,.04)}
+.row{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}.row>*{flex:1;min-width:90px}
+.big{font-size:1.6rem;font-weight:800;color:var(--pr);text-align:center;text-shadow:0 2px 0 rgba(29,191,138,.2)}
+.mu{color:var(--mu);font-size:.84rem}
+.banner{background:linear-gradient(135deg,#ffeaa7,#fdcb6e);color:#5d3a00;border-radius:18px;padding:14px;margin-bottom:14px;text-align:center;font-weight:700;box-shadow:0 6px 16px rgba(253,203,110,.35)}
+.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(4px)}
+.sh{background:var(--card);color:var(--tx);width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0));text-align:center;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sh .btn{display:block;width:100%;margin:8px 0}
+.sh code{display:block;direction:ltr;background:var(--bg);border-radius:14px;padding:10px;word-break:break-all;margin:10px 0;border:1px solid var(--bd)}
+.toast{white-space:pre-line;position:fixed;bottom:calc(28px + env(safe-area-inset-bottom,0));inset-inline:16px;margin:auto;max-width:480px;background:#17302a;color:#fff;padding:14px 18px;border-radius:16px;text-align:center;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.jft-box{
+  background:linear-gradient(165deg,#e6fff6,#c8f5e4);
+  border:2px solid #1dbf8a;
+  border-radius:22px;
+  padding:26px 20px;
+  text-align:center;
+  box-shadow:0 10px 0 rgba(15,157,110,.2), 0 16px 32px rgba(29,191,138,.18), inset 0 2px 0 rgba(255,255,255,.5);
+  margin-top:10px;
+}
+.jft-box p{font-size:1.1rem;line-height:2.1;color:#0d4a38;font-weight:600}
+:root[data-theme=dark] .jft-box,
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .jft-box{
+  background:linear-gradient(165deg,#16352c,#0f2a22);
+  border-color:#2ee6a8;
+  box-shadow:0 10px 0 rgba(0,0,0,.3), 0 16px 32px rgba(0,0,0,.25);
+}}
+:root[data-theme=dark] .jft-box p,
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .jft-box p{color:#b8f0d8}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tools"><button id="lg"></button><button id="th">🌓</button></div>
+  <h1 id="t_title"></h1><p id="t_sub"></p>
+</header>
+<main><div id="banner"></div><div id="v"></div></main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let L=localStorage.getItem('lang')||'fa';
+const S=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const TX={
+fa:{title:'مرکز جامع خدمات و منابع NA 🌐🤝',sub:'راهنمای همراه شما در مسیر بهبودی 🌱',
+inp:'جلسات حضوری',clean:'روزشمار پاکی',email:'کنفرانس خدمات جهانی',iran:'شورای فرامنطقه ایران',apf:'شورای APF',edm:'شورای EDM',wso:'دفتر خدمات جهانی ایران',
+naorg:'سایت کنفرانس خدمات جهانی',wsoiran:'سایت خدمات جهانی ایران',jft:'پیام امید امروز',
+back:'🔙 بازگشت',cp:'📋 کپی آدرس ایمیل',cpd:'✅ کپی شد',ogm:'🌐 ارسال با Gmail',cls:'بستن',mhint:'اگر Gmail باز نشد، آدرس را کپی کنید.',lcp:'لینک کپی شد.',
+dev:'ارسال پیام به سازنده',devd:'نظر یا مشکل خود را بنویسید.',devp:'متن پیام…',devn:'نام (اختیاری)',devs:'پیام از مرکز خدمات NA',send:'ارسال',
+y:'سال',m:'ماه',d:'روز',calc:'محاسبه',save:'💾 ذخیره',del:'🗑 حذف تاریخ',saved:'تاریخ ذخیره شد ✅',fut:'⚠️ تاریخ در آینده است.',first:'امروز اولین روز شماست',total:'مجموع',days:'روز',startd:'شروع پاکی',foot:'هر روز پاکی یک پیروزی است 🌱🙏',ms:'🎉 تبریک! امروز {x} پاکی شماست.',
+nextjft:'پیام بعدی',jfttitle:'🌱 پیام امید امروز'},
+en:{title:'NA Services & Resources Hub 🌐🤝',sub:'Your companion on the path of recovery 🌱',
+inp:'In-person meetings',clean:'Clean time counter',email:'NA World Services',iran:'NA Iran Regional Council',apf:'APF Regional Council',edm:'EDM Regional Council',wso:'NA Iran Service Office',
+naorg:'NA World Services Website',wsoiran:'Iran World Service Office Site',jft:'Message of Hope',
+back:'🔙 Back',cp:'📋 Copy email',cpd:'✅ Copied',ogm:'🌐 Send with Gmail',cls:'Close',mhint:'If Gmail did not open, copy the address.',lcp:'Link copied.',
+dev:'Message developer',devd:'Write your feedback.',devp:'Your message…',devn:'Name (optional)',devs:'Message from NA Services app',send:'Send',
+y:'Year',m:'Month',d:'Day',calc:'Calculate',save:'💾 Save',del:'🗑 Delete date',saved:'Date saved ✅',fut:'⚠️ Date is in the future.',first:'Today is your first day',total:'Total',days:'days',startd:'Clean date',foot:'Every clean day is a victory 🌱🙏',ms:'🎉 Today is {x} of your clean time.',
+nextjft:'Next message',jfttitle:'🌱 Message of Hope'}
+};
+const t=k=>TX[L][k]||k;
+
+const JFT=[
+"امروز فقط برای امروز پاک می‌مانم. همین یک روز کافی است.",
+"هر روز پاکی، یک پیروزی بزرگ است. به خودت افتخار کن.",
+"من مسئول احساساتم هستم، نه مسئول کنترل دیگران.",
+"امروز می‌توانم به جای ترس، با ایمان قدم بردارم.",
+"بهبودی یک سفر است، نه مقصد. از مسیر لذت ببر.",
+"من تنها نیستم. انجمن همیشه کنار من است.",
+"امروز به خودم مهربانی می‌کنم، همان‌طور که به دیگران می‌کنم.",
+"یک روز در یک زمان. همین امروز را خوب زندگی می‌کنم.",
+"تغییر از درون من شروع می‌شود. من قدرت تغییر دارم.",
+"امروز می‌توانم ببخشم و آزاد شوم.",
+"قدرت من در پذیرش ضعف‌هایم است.",
+"هر نفس پاک، هدیه‌ای از نیروی برتر است.",
+"من لایق عشق، آرامش و زندگی سالم هستم.",
+"امروز به جای قضاوت، با همدلی نگاه می‌کنم.",
+"پیشرفت مهم‌تر از کمال است. هر قدم ارزش دارد.",
+"من دیگر نیازی به فرار ندارم. می‌توانم احساس کنم و بمانم.",
+"امروز شکرگزار چیزهای ساده‌ام: نفس کشیدن، خندیدن، بودن.",
+"ارتباط با دیگران، داروی روح من است.",
+"من می‌توانم از اشتباهاتم بیاموزم بدون اینکه خودم را مجازات کنم.",
+"امروز به ندای درونم گوش می‌دهم و به آن احترام می‌گذارم.",
+"آرامش از درون من می‌آید، نه از بیرون.",
+"من قوی‌تر از وسوسه‌هایم هستم، چون کمک دارم.",
+"امروز می‌توانم صادق باشم، حتی وقتی سخت است.",
+"هر روز فرصتی تازه برای شروع دوباره است.",
+"من مسئول خوشحالی خودم هستم.",
+"با سپاسگزاری، زندگی زیباتر می‌شود.",
+"امروز به جای کنترل، رها می‌کنم و اعتماد می‌کنم.",
+"من شایسته احترام هستم، اول از همه از طرف خودم.",
+"بهبودی یعنی یاد گرفتن زندگی کردن، نه فقط زنده ماندن.",
+"امروز می‌توانم کمک بخواهم. درخواست کمک نشانه قدرت است.",
+"من دیگر قربانی گذشته‌ام نیستم. من خالق آینده‌ام هستم.",
+"هر لحظه پاک، سرمایه‌گذاری برای فردای بهتر است.",
+"امروز با مهربانی با خودم حرف می‌زنم.",
+"ترس می‌آید و می‌رود، اما ایمان می‌ماند.",
+"من می‌توانم مرزهای سالم داشته باشم و همچنان عاشق باشم.",
+"امروز فقط کاری را انجام می‌دهم که از عهده‌اش برمی‌آیم.",
+"انجمن خانه‌ای است که همیشه درش باز است.",
+"من ارزش آن را دارم که برای خودم وقت بگذارم.",
+"بهبودی یعنی پیدا کردن خود واقعی‌ام.",
+"امروز می‌توانم بخندم، حتی اگر کامل نباشد.",
+"هر روز که پاک می‌مانم، امید را زنده نگه می‌دارم.",
+"من دیگر نیازی به کمال ندارم. کافی بودن کافی است.",
+"امروز به جای سرزنش، درک می‌کنم.",
+"قدرت من در ارتباط با نیروی برتر و دیگران است.",
+"من می‌توانم احساساتم را احساس کنم بدون اینکه غرق شوم.",
+"امروز یک نفس عمیق می‌کشم و به خودم یادآوری می‌کنم که امن هستم.",
+"زندگی در لحظه حال، بزرگ‌ترین هدیه بهبودی است.",
+"من لایق روابط سالم و محترمانه هستم.",
+"امروز می‌توانم بگویم نه، بدون احساس گناه.",
+"هر قدم کوچک به سمت بهبودی، ارزشمند است.",
+"من قوی‌تر از دیروزم هستم.",
+"امروز شکرگزار کسانی هستم که در مسیر همراهم بودند.",
+"آرامش انتخابی است که هر روز می‌توانم انجام دهم.",
+"من دیگر خودم را با گذشته تعریف نمی‌کنم.",
+"امروز می‌توانم امید داشته باشم، حتی وقتی سخت است.",
+"بهبودی یک معجزه روزانه است که من در آن سهم دارم.",
+"من می‌توانم آسیب‌پذیر باشم و همچنان قوی بمانم.",
+"امروز به بدن و روحم احترام می‌گذارم.",
+"هر روز پاکی، اثبات این است که تغییر ممکن است.",
+"من تنها نیستم. هزاران نفر مثل من در حال بهبودی هستند.",
+"امروز فقط برای امروز، بهترین نسخه‌ی خودم می‌شوم.",
+"عشق به خود، پایه‌ی همه‌ی عشق‌های دیگر است.",
+"من می‌توانم از نو شروع کنم، هر چند بار که لازم باشد.",
+"امروز به جای ترس از آینده، در حال زندگی می‌کنم.",
+"پاکی آزادی است. من آزادی را انتخاب می‌کنم."
+];
+
+const EM=[['General info','fsmail@na.org'],['Customer service','customer_service@na.org'],['World Board','worldboard@na.org'],['Human Resources','hrp@na.org'],['Public Relations','pr@na.org'],['Hospitals & Institutions','handi@na.org'],['Website','webmaster@na.org'],['Events','events@na.org'],['NA Way Magazine','naway@na.org'],['Contributions','contributions@na.org'],['Jobs','jobs@na.org']];
+const EMFA=['اطلاعات عمومی و فلووشیپ','خدمات مشتری','هیئت جهانی','منابع انسانی','روابط عمومی','بیمارستان‌ها و موسسات','وب‌سایت','رویدادها','مجله The NA Way','کمک‌های مالی','فرصت‌های شغلی'];
+const DEVMAIL='NAServiceCenter@gmail.com';
+
+const V=$('#v');
+const backBtn=()=>`<button class="btn sec back" onclick="go('home')">${t('back')}</button>`;
+
+function j2g(jy,jm,jd){jy+=1595;let d=-355668+365*jy+~~(jy/33)*8+~~(((jy%33)+3)/4)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);let gy=400*~~(d/146097);d%=146097;if(d>36524){d--;gy+=100*~~(d/36524);d%=36524;if(d>=365)d++}gy+=4*~~(d/1461);d%=1461;if(d>365){gy+=~~((d-1)/365);d=(d-1)%365}let gd=d+1;const a=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31];let gm=0;while(gm<13&&gd>a[gm]){gd-=a[gm];gm++}return[gy,gm,gd]}
+function g2j(gy,gm,gd){const g=[0,31,59,90,120,151,181,212,243,273,304,334],y2=gm>2?gy+1:gy;let d=355666+365*gy+~~((y2+3)/4)-~~((y2+99)/100)+~~((y2+399)/400)+gd+g[gm-1];let jy=-1595+33*~~(d/12053);d%=12053;jy+=4*~~(d/1461);d%=1461;if(d>365){jy+=~~((d-1)/365);d=(d-1)%365}const jm=d<186?1+~~(d/31):7+~~((d-186)/30),jd=d<186?1+d%31:1+(d-186)%30;return[jy,jm,jd]}
+const JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],GM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fa=n=>String(n).replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]),nm=n=>L=='fa'?fa(n):n;
+const jlen=(y,m)=>m<=6?31:m<=11?30:(g2j(...j2g(y,12,30))+''==[y,12,30]+''?30:29);
+const mlen=(y,m)=>L=='fa'?jlen(y,m):new Date(y,m,0).getDate();
+const todayG=()=>{const n=new Date(Date.now()+(new Date().getTimezoneOffset()+210)*6e4);return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))};
+const calOf=d=>L=='fa'?g2j(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()):[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()];
+const fmtD=(y,m,d)=>L=='fa'?`${fa(d)} ${JM[m-1]} ${fa(y)}`:`${GM[m-1]} ${d}, ${y}`;
+function cleanCalc(sg){const td=todayG(),total=Math.round((td-sg)/864e5);if(total<0)return null;const[sy,sm,sd]=calOf(sg),[ty,tm,tdd]=calOf(td);let y=ty-sy,m=tm-sm,d=tdd-sd;if(d<0){const pm=tm>1?tm-1:12,py=tm>1?ty:ty-1;d+=mlen(py,pm);m--}if(m<0){m+=12;y--}return{y,m,d,total,s:[sy,sm,sd],t:[ty,tm,tdd]}}
+function durTxt(r){if(L=='fa'){const p=[[r.y,'سال'],[r.m,'ماه'],[r.d,'روز']].filter(x=>x[0]).map(x=>fa(x[0])+' '+x[1]);return p.join(' و ')||t('first')}const p=[[r.y,'year'],[r.m,'month'],[r.d,'day']].filter(x=>x[0]).map(x=>x[0]+' '+x[1]+(x[0]==1?'':'s'));return p.length?p.join(', '):t('first')}
+function msCheck(){const s=S('clean'),b=$('#banner');b.innerHTML='';if(!s||s.notify===false)return;const st=new Date(s.date+'T00:00:00Z'),td=todayG(),tot=Math.round((td-st)/864e5);let w=null;if([30,60,90,180,270].includes(tot))w=L=='fa'?fa(tot)+' روز':tot+' days';else{const y=td.getUTCFullYear()-st.getUTCFullYear();if(y>=1&&td.getUTCMonth()==st.getUTCMonth()&&td.getUTCDate()==st.getUTCDate())w=L=='fa'?fa(y)+' سال':y+(y==1?' year':' years')}if(w)b.innerHTML=`<div class="banner">${esc(t('ms').replace('{x}',w))}</div>`}
+
+function randomJFT(){return JFT[Math.floor(Math.random()*JFT.length)]}
+
+const views={
+home(){
+  V.innerHTML=`<div class="grid">
+    <button class="tile c1" onclick="go('inp')"><span>🔍</span><b>${t('inp')}</b></button>
+    <button class="tile c2" onclick="go('clean')"><span>📊</span><b>${t('clean')}</b></button>
+    <button class="tile c11" onclick="go('jft')"><span>🌱</span><b>${t('jft')}</b></button>
+    <button class="tile c3" onclick="go('email')"><span>✉️</span><b>${t('email')}</b></button>
+    <button class="tile c4" onclick="go('dev')"><span>🤫</span><b>${t('dev')}</b></button>
+    <button class="tile c5" onclick="openSite('https://nairan.org/fa')"><span>🌐</span><b>${t('iran')}</b></button>
+    <button class="tile c6" onclick="openSite('https://fa.apfna.org/')"><span>🌏</span><b>${t('apf')}</b></button>
+    <button class="tile c7" onclick="openSite('https://edmna.org/')"><span>🌍</span><b>${t('edm')}</b></button>
+    <button class="tile c8" onclick="mailSheet('info@wsoiran.org')"><span>📧</span><b>${t('wso')}</b></button>
+    <button class="tile c9" onclick="openSite('https://na.org/')"><span>🏛️</span><b>${t('naorg')}</b></button>
+    <button class="tile c10" onclick="openSite('https://wsoiran.org/')"><span>🇮🇷</span><b>${t('wsoiran')}</b></button>
+  </div>`;
+},
+jft(){
+  const msg=randomJFT();
+  V.innerHTML=backBtn()+`
+    <div class="card" style="text-align:center">
+      <h3>${t('jfttitle')}</h3>
+      <div class="jft-box"><p>${esc(msg)}</p></div>
+      <br>
+      <button class="btn" onclick="views.jft()">🔄 ${t('nextjft')}</button>
+    </div>`;
+},
+inp(){
+  openSite('https://nairan.org/fa/meetings');
+  V.innerHTML=backBtn()+`
+    <div class="card" style="text-align:center">
+      <h3>🔍 جلسات حضوری</h3>
+      <p class="mu">در حال باز کردن سایت جلسات ایران...</p>
+      <br>
+      <button class="btn" onclick="openSite('https://nairan.org/fa/meetings')">🌐 باز کردن مجدد سایت جلسات</button>
+    </div>`;
+},
+clean(){
+  const s=S('clean'),[ty]=calOf(todayG());
+  const months=L=='fa'?JM:GM;
+  V.innerHTML=backBtn()+(s?`<div id="saved"></div>`:'')+`<div class="card"><h3>${t('startd')}</h3><div class="row">
+  <select id="cy">${Array.from({length:61},(_,i)=>`<option value="${ty-i}">${nm(ty-i)}</option>`).join('')}</select>
+  <select id="cm">${months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select>
+  <select id="cd"></select></div><button class="btn" id="calc">${t('calc')}</button></div><div id="cr"></div>`;
+  const fillD=()=>{const n=mlen(+$('#cy').value,+$('#cm').value),v=+$('#cd').value||1;$('#cd').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${nm(i+1)}</option>`).join('');$('#cd').value=Math.min(v,n)};
+  $('#cy').onchange=$('#cm').onchange=fillD;fillD();
+  const show=(g,box,savedMode)=>{
+    const r=cleanCalc(g);if(!r)return box.innerHTML=`<div class="card">${t('fut')}</div>`;
+    const iso=g.toISOString().slice(0,10);
+    box.innerHTML=`<div class="card"><div class="big">${durTxt(r)}</div><p class="mu" style="text-align:center">${t('startd')}: ${fmtD(...r.s)} · ${t('total')}: ${nm(r.total)} ${t('days')}</p><p style="text-align:center">${t('foot')}</p>
+    <div style="text-align:center">${savedMode?`<button class="btn sec" id="nt">${s.notify===false?'🔕':'🔔'}</button> <button class="btn sec" id="dl">${t('del')}</button>`:`<button class="btn" id="sv">${t('save')}</button>`}</div></div>`;
+    if(!savedMode)$('#sv').onclick=()=>{W('clean',{date:iso,notify:true});msCheck();views.clean()};
+    else{$('#dl').onclick=()=>{localStorage.removeItem('clean');$('#banner').innerHTML='';views.clean()};
+      $('#nt').onclick=()=>{s.notify=s.notify===false;W('clean',s);msCheck();views.clean()}}
+  };
+  $('#calc').onclick=()=>{const[y,m,d]=[+$('#cy').value,+$('#cm').value,+$('#cd').value];show(new Date(Date.UTC(...(L=='fa'?(()=>{const g=j2g(y,m,d);return[g[0],g[1]-1,g[2]]})():[y,m-1,d]))),$('#cr'),false)};
+  if(s)show(new Date(s.date+'T00:00:00Z'),$('#saved'),true);
+},
+email(){
+  V.innerHTML=backBtn()+EM.map((e,i)=>`<button class="tile c3" style="text-align:start;margin-bottom:12px;width:100%;padding:16px" onclick="mailSheet('${e[1]}')"><b style="font-size:1rem">✉️ ${L=='fa'?EMFA[i]:e[0]}</b><div style="opacity:.9;font-size:.82rem;margin-top:4px">${e[1]}</div></button>`).join('');
+},
+dev(){
+  V.innerHTML=backBtn()+`<div class="card"><h3>🤫 ${t('dev')}</h3><p class="mu">${t('devd')}</p><textarea id="dm" rows="6" placeholder="${t('devp')}"></textarea>
+  <div class="row"><input id="dn" placeholder="${t('devn')}"></div><button class="btn" id="dsend">${t('send')}</button></div>`;
+  $('#dsend').onclick=()=>{const m=$('#dm').value.trim();if(!m)return;const n=$('#dn').value.trim();mailSheet(DEVMAIL,t('devs'),m+(n?'\n\n— '+n:''))};
+}
+};
+
+function copyTxt(txt,btn){const ok=()=>{btn.textContent=t('cpd')};const fb=()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}}
+function mailSheet(to,sub,body){
+  const gm='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(sub?'&su='+encodeURIComponent(sub):'')+(body?'&body='+encodeURIComponent(body):'');
+  const o=document.createElement('div');o.className='ov';
+  o.innerHTML=`<div class="sh"><b>✉️</b><code>${esc(to)}</code>
+  <button class="btn" id="m1">${t('cp')}</button>
+  <button class="btn sec" id="m2">${t('ogm')}</button>
+  <p class="mu">${t('mhint')}</p>
+  <button class="btn sec" id="m3">${t('cls')}</button></div>`;
+  document.body.appendChild(o);
+  o.onclick=e=>{if(e.target==o)o.remove()};
+  o.querySelector('#m1').onclick=e=>copyTxt(to,e.target);
+  o.querySelector('#m2').onclick=()=>{openSite(gm);o.remove()};
+  o.querySelector('#m3').onclick=()=>o.remove();
+}
+function toast(x){const d=document.createElement('div');d.className='toast';d.textContent=x;document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
+function copyQuiet(txt){try{navigator.clipboard.writeText(txt).catch(()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()})}catch(e){}}
+function openSite(url){
+  if(window.AndroidAPI){for(const n of['openUrl','openURL','openExternal','openLink','openBrowser','openInBrowser','launchUrl','open']){if(typeof window.AndroidAPI[n]==='function'){try{window.AndroidAPI[n](url);return}catch(e){}}}}
+  try{location.href=url;return}catch(e){}
+  try{const w=window.open(url,'_blank');if(w)return}catch(e){}
+  copyQuiet(url);toast(t('lcp'));
+}
+function go(v){history.replaceState(0,'','#'+v);views[v]();scrollTo(0,0)}
+function applyLang(){
+  document.documentElement.lang=L;document.documentElement.dir=L=='fa'?'rtl':'ltr';
+  $('#t_title').textContent=t('title');$('#t_sub').textContent=t('sub');$('#lg').textContent=L=='fa'?'English':'فارسی';
+  document.title=t('title');msCheck();go(location.hash.slice(1)in views?location.hash.slice(1):'home');
+}
+$('#lg').onclick=()=>{L=L=='fa'?'en':'fa';localStorage.setItem('lang',L);applyLang()};
+$('#th').onclick=()=>{const d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=c=='dark'?'light':'dark'};
+applyLang();
+</script>
+</body>
+</html>
