@@ -23,12 +23,14 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Install Capacitor CLI
-        run: npm install -g @capacitor/cli @capacitor/core @capacitor/android
+      - name: Install Capacitor CLI and Android
+        run: |
+          npm install -g @capacitor/cli @capacitor/core
+          npm init -y
+          npm install @capacitor/android
 
       - name: Init Capacitor
         run: |
-          npm init -y
           npx cap init MyApp com.example.myapp --web-dir .
           npx cap add android
           npx cap sync
