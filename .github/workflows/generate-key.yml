@@ -14,7 +14,7 @@ jobs:
       - name: Generate Keystore
         run: |
           keytool -genkey -v -keystore my-release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-key-alias -storepass 123456 -keypass 123456 -dname "CN=MyApp, OU=Dev, O=MyOrg, L=City, S=State, C=US"
-          base64 my-release-key.jks > key.txt
+          base64 my-release-key.jks | fold -w 64 > key.txt
 
       - name: Print Base64 to Logs
-        run: cat key.txt 
+        run: cat key.txt
