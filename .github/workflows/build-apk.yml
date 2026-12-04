@@ -45,18 +45,17 @@ jobs:
           npm install @capacitor/assets --save-dev
           npx capacitor-assets generate --android
 
-      # --- بخش اصلاح شده برای رمزگشایی کلید ---
-      - name: Decrypt Keystore
+      # --- بخش جدید: استفاده مستقیم از فایل کلید ---
+      - name: Copy Keystore
         run: |
-          # دستور tr تمام فاصله‌ها و خطوط جدید را پاک می‌کند تا خطای رمزگشایی رخ ندهد
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d ' \n\r\t' | base64 -d > android/app/release-key.jks
+          cp my-release-key.jks android/app/release-key.jks
 
       - name: Create signing.properties
         run: |
           echo "storeFile=release-key.jks" > android/signing.properties
-          echo "storePassword=${{ secrets.KEY_STORE_PASSWORD }}" >> android/signing.properties
-          echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/signing.properties
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/signing.properties
+          echo "storePassword=123456" >> android/signing.properties
+          echo "keyAlias=my-key-alias" >> android/signing.properties
+          echo "keyPassword=123456" >> android/signing.properties
 
       - name: Inject Signing Config
         run: |
