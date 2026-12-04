@@ -45,10 +45,11 @@ jobs:
           npm install @capacitor/assets --save-dev
           npx capacitor-assets generate --android
 
-      # --- بخش امضا و ساخت AAB ---
+      # --- بخش اصلاح شده برای رمزگشایی کلید ---
       - name: Decrypt Keystore
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release-key.jks
+          # دستور tr تمام فاصله‌ها و خطوط جدید را پاک می‌کند تا خطای رمزگشایی رخ ندهد
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d ' \n\r\t' | base64 -d > android/app/release-key.jks
 
       - name: Create signing.properties
         run: |
