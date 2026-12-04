@@ -38,7 +38,7 @@ jobs:
       - name: Init Capacitor and Generate Icon
         run: |
           # در اینجا نام اپلیکیشن تغییر کرده است
-          npx cap init "NA_Service_Center" com.naservicecenter.app --web-dir www
+          npx cap init "NA Service Center" com.naservicecenter.app --web-dir www
           npx cap add android
           npx cap sync
           
