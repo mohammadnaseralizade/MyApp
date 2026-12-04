@@ -17,4 +17,4 @@ jobs:
           base64 my-release-key.jks > key.txt
 
       - name: Print Base64 to Logs
-        run: cat key.txt
+        run: cat key.txt 
