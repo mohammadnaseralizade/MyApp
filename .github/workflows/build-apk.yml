@@ -35,11 +35,19 @@ jobs:
           npm init -y
           npm install @capacitor/android@6
 
-      - name: Init Capacitor
+      - name: Init Capacitor and Generate Icon
         run: |
           npx cap init MyApp com.example.myapp --web-dir www
           npx cap add android
           npx cap sync
+          
+          # ساخت پوشه resources و کپی کردن لوگو از ریشه به آن
+          mkdir -p resources
+          cp icon.png resources/icon.png
+          
+          # نصب و اجرای ابزار ساخت آیکون
+          npm install @capacitor/assets --save-dev
+          npx capacitor-assets generate --android
 
       - name: Build APK with Gradle
         run: |
