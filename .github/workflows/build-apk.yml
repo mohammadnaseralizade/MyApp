@@ -1,4 +1,4 @@
-name: Build HTML to APK
+name: Build Signed AAB
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
           cp -r * www/ || true
           rm -rf www/www
 
-      - name: Install Capacitor 6 (Stable)
+      - name: Install Capacitor 6
         run: |
           npm install -g @capacitor/cli@6 @capacitor/core@6
           npm init -y
@@ -37,25 +37,38 @@ jobs:
 
       - name: Init Capacitor and Generate Icon
         run: |
-          # در اینجا نام اپلیکیشن تغییر کرده است
-          npx cap init "NA Service Center" com.naservicecenter.app --web-dir www
+          npx cap init "NA_Service_Center" com.naservicecenter.app --web-dir www
           npx cap add android
           npx cap sync
-          
           mkdir -p resources
           cp icon.png resources/icon.png
-          
           npm install @capacitor/assets --save-dev
           npx capacitor-assets generate --android
 
-      - name: Build APK with Gradle
+      # --- بخش امضا و ساخت AAB ---
+      - name: Decrypt Keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release-key.jks
+
+      - name: Create signing.properties
+        run: |
+          echo "storeFile=release-key.jks" > android/signing.properties
+          echo "storePassword=${{ secrets.KEY_STORE_PASSWORD }}" >> android/signing.properties
+          echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/signing.properties
+          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/signing.properties
+
+      - name: Inject Signing Config
+        run: |
+          sed -i 's/android {/android {\n    signingConfigs {\n        release {\n            storeFile file("..\/signing.properties")\n        }\n    }/' android/app/build.gradle
+
+      - name: Build Release AAB
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew bundleRelease
 
-      - name: Upload APK
+      - name: Upload AAB
         uses: actions/upload-artifact@v4
         with:
-          name: MyApp-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: NA_Service_Center-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
