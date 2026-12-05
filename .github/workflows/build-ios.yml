@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -15,14 +15,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Prepare Web Directory
+      - name: Install Capacitor
         run: |
           mkdir -p www
           cp -r * www/ || true
           rm -rf www/www
-
-      - name: Install Capacitor and Add iOS
-        run: |
           npm install -g @capacitor/cli@6 @capacitor/core@6
           npm init -y
           npm install @capacitor/ios@6
@@ -30,37 +27,16 @@ jobs:
           npx cap add ios
           npx cap sync
 
-      - name: Generate App Icons (iOS)
-        run: |
-          mkdir -p resources
-          cp icon.png resources/icon.png
-          npm install @capacitor/assets --save-dev
-          npx capacitor-assets generate --ios
-
-      - name: Build Unsigned iOS Archive
+      - name: Build Unsigned IPA
         run: |
           cd ios/App
-          xcodebuild -workspace App.xcworkspace \
-            -scheme App \
-            -configuration Release \
-            -archivePath $RUNNER_TEMP/App.xcarchive \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGN_ENTITLEMENTS="" \
-            clean archive
-
-      - name: Package Unsigned IPA
-        run: |
-          cd $RUNNER_TEMP
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" CODE_SIGN_ENTITLEMENTS=""
           mkdir -p Payload
-          cp -r App.xcarchive/Products/Applications/App.app Payload/
-          zip -qry MyApp-unsigned.ipa Payload/
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry MyApp.ipa Payload/
 
-      - name: Upload IPA Artifact
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: NA_Service_Center-Unsigned-IPA
-          path: ${{ runner.temp }}/MyApp-unsigned.ipa
+          name: NA_Service_Center-iOS-IPA
+          path: ios/App/MyApp.ipa
