@@ -1,4 +1,4 @@
-name: Build Signed AAB
+name: Build Signed Release APK
 
 on:
   push:
@@ -45,30 +45,25 @@ jobs:
           npm install @capacitor/assets --save-dev
           npx capacitor-assets generate --android
 
-      # --- بخش جدید: استفاده مستقیم از فایل کلید ---
-      - name: Copy Keystore
+      - name: Decrypt Keystore
         run: |
-          cp my-release-key.jks android/app/release-key.jks
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d ' \n\r\t' | base64 -d > android/app/release-key.jks
 
       - name: Create signing.properties
         run: |
-          echo "storeFile=release-key.jks" > android/signing.properties
-          echo "storePassword=123456" >> android/signing.properties
-          echo "keyAlias=my-key-alias" >> android/signing.properties
-          echo "keyPassword=123456" >> android/signing.properties
+          echo "storeFile=release-key.jks" > android/app/signing.properties
+          echo "storePassword=${{ secrets.KEY_STORE_PASSWORD }}" >> android/app/signing.properties
+          echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/app/signing.properties
+          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/app/signing.properties
 
-      - name: Inject Signing Config
-        run: |
-          sed -i 's/android {/android {\n    signingConfigs {\n        release {\n            storeFile file("..\/signing.properties")\n        }\n    }/' android/app/build.gradle
-
-      - name: Build Release AAB
+      - name: Build Release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease
+          ./gradlew assembleRelease
 
-      - name: Upload AAB
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: NA_Service_Center-AAB
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          name: NA_Service_Center-Release-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
