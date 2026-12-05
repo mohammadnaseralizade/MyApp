@@ -39,13 +39,18 @@ jobs:
         run: |
           npx cap init "NA_Service_Center" com.naservicecenter.app --web-dir www
           npx cap add android
+          
+          # --- تنظیم نسخه اندروید روی API 34 ---
+          sed -i 's/compileSdkVersion = .*/compileSdkVersion = 34/g' android/variables.gradle
+          sed -i 's/targetSdkVersion = .*/targetSdkVersion = 34/g' android/variables.gradle
+          
           npx cap sync
           mkdir -p resources
           cp icon.png resources/icon.png
           npm install @capacitor/assets --save-dev
           npx capacitor-assets generate --android
 
-      # --- این بخش تغییر کرده است ---
+      # --- تنظیمات امضای دیجیتال (Release) ---
       - name: Setup Keystore
         run: |
           cp my-release-key.jks android/app/release-key.jks
