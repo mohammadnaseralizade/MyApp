@@ -1,0 +1,66 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Prepare Web Directory
+        run: |
+          mkdir -p www
+          cp -r * www/ || true
+          rm -rf www/www
+
+      - name: Install Capacitor and Add iOS
+        run: |
+          npm install -g @capacitor/cli@6 @capacitor/core@6
+          npm init -y
+          npm install @capacitor/ios@6
+          npx cap init "NA_Service_Center" com.naservicecenter.app --web-dir www
+          npx cap add ios
+          npx cap sync
+
+      - name: Generate App Icons (iOS)
+        run: |
+          mkdir -p resources
+          cp icon.png resources/icon.png
+          npm install @capacitor/assets --save-dev
+          npx capacitor-assets generate --ios
+
+      - name: Build Unsigned iOS Archive
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -archivePath $RUNNER_TEMP/App.xcarchive \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            clean archive
+
+      - name: Package Unsigned IPA
+        run: |
+          cd $RUNNER_TEMP
+          mkdir -p Payload
+          cp -r App.xcarchive/Products/Applications/App.app Payload/
+          zip -qry MyApp-unsigned.ipa Payload/
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NA_Service_Center-Unsigned-IPA
+          path: ${{ runner.temp }}/MyApp-unsigned.ipa
