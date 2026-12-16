@@ -52,13 +52,10 @@ jobs:
 
       # --- تنظیمات امضای دیجیتال (Release) ---
       - name: Setup Keystore
-        run: |
-          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
-            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-release-key.jks
-          else
-            keytool -genkeypair -v -keystore my-release-key.jks \
-              -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass 123456 -keypass 123456 \
+  run: |
+    printf '%s' "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n ' | base64 --decode --ignore-garbage > my-release-key.jks
+    ls -lh my-release-key.jks
+    keytool -list -keystore my-release-key.jks -storepass 123456 -keypass 123456 \
               -dname "CN=NA Service, OU=NA, O=NA, L=Tehran, C=IR"
           fi
           mkdir -p android/app
