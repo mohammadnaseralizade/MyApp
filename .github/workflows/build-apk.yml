@@ -36,11 +36,6 @@ jobs:
           npm install @capacitor/android@6
 
       - name: Init Capacitor and Generate Icon
-- name: Configure Gradle Mirrors
-  run: |
-    # جایگزینی مخازن با آینه
-    sed -i 's|mavenCentral()|maven { url "https://maven.aliyun.com/repository/public" }|g' android/build.gradle
-    sed -i 's|google()|maven { url "https://maven.aliyun.com/repository/google" }|g' android/build.gradle
         run: |
           npx cap init "NA_Service_Center" com.naservicecenter.app --web-dir www
           npx cap add android
@@ -52,16 +47,18 @@ jobs:
           npm install @capacitor/assets --save-dev
           npx capacitor-assets generate --android
 
-      - name: Fix Kotlin and Maven Dependencies
+      - name: Configure Gradle Mirrors
         run: |
-          # 1. اضافه کردن مخزن mavenCentral به فایل build.gradle
-          sed -i 's|google()|google()\n        mavenCentral()|' android/build.gradle
-          
-          # 2. اجبار به استفاده از نسخه 1.9.0 برای تمام کتابخانه‌های Kotlin
-          sed -i 's|allprojects {|allprojects {\n    configurations.all {\n        resolutionStrategy {\n            force "org.jetbrains.kotlin:kotlin-stdlib:1.9.0"\n            force "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.0"\n            force "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.0"\n        }\n    }|' android/build.gradle
-          
-          # 3. به‌روزرسانی نسخه Kotlin در صورت وجود
-          sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.9.0"/' android/build.gradle || true
+          python3 - << 'EOF'
+          p = 'android/build.gradle'
+          with open(p, 'r', encoding='utf-8') as f:
+              s = f.read()
+          if 'aliyun.com' not in s:
+              s = s.replace('google()', 'maven { url "https://maven.aliyun.com/repository/google" }\n        google()')
+              s = s.replace('mavenCentral()', 'maven { url "https://maven.aliyun.com/repository/public" }\n        mavenCentral()')
+          with open(p, 'w', encoding='utf-8') as f:
+              f.write(s)
+          EOF
 
       - name: Setup Keystore
         run: |
@@ -79,7 +76,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease --stacktrace --info
+          ./gradlew assembleRelease --stacktrace --no-daemon
 
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
