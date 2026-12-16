@@ -75,6 +75,7 @@ main{max-width:720px;margin:-20px auto 40px;padding:0 14px}
 
 /* ========== دکمه‌های سه‌بعدی ========== */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;perspective:800px}
+.grid.single{grid-template-columns:1fr}
 .tile{
   border:none;
   border-radius:22px;
@@ -109,10 +110,19 @@ main{max-width:720px;margin:-20px auto 40px;padding:0 14px}
   transform:translateZ(20px);
 }
 .tile b{
-  font-size:.9rem;
+  font-size:.88rem;
   font-weight:800;
+  line-height:1.35;
+  display:block;
   text-shadow:0 2px 4px rgba(0,0,0,.25);
   letter-spacing:-.2px;
+  word-break:break-word;
+}
+/* فونت کوچک‌تر برای دکمه‌های طولانی مثل شورای فرامنطقه APF/EDM */
+.tile.sm b{
+  font-size:.72rem;
+  line-height:1.3;
+  letter-spacing:-.4px;
 }
 
 /* رنگ‌های سه‌بعدی با لایه تیره پایین */
@@ -202,15 +212,15 @@ const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 const TX={
 fa:{title:'مرکز جامع خدمات و منابع NA 🌐🤝',sub:'راهنمای همراه شما در مسیر بهبودی 🌱',
-inp:'جلسات حضوری',clean:'روزشمار پاکی',email:'کنفرانس خدمات جهانی',iran:'شورای فرامنطقه ایران',apf:'شورای APF',edm:'شورای EDM',wso:'دفتر خدمات جهانی ایران',
-naorg:'سایت کنفرانس خدمات جهانی',wsoiran:'سایت خدمات جهانی ایران',jft:'پیام امید امروز',
+inp:'جلسات حضوری',clean:'روزشمار پاکی',email:'کنفرانس خدمات جهانی',iran:'شورای فرامنطقه ایران',apf:'شورای فرامنطقه APF',edm:'شورای فرامنطقه EDM',wso:'دفتر خدمات جهانی ایران',
+naorg:'سایت کنفرانس خدمات جهانی',contactwb:'ارتباط با کنفرانس',wsoiran:'سایت خدمات جهانی ایران',jft:'پیام امید امروز',
 back:'🔙 بازگشت',cp:'📋 کپی آدرس ایمیل',cpd:'✅ کپی شد',ogm:'🌐 ارسال با Gmail',cls:'بستن',mhint:'اگر Gmail باز نشد، آدرس را کپی کنید.',lcp:'لینک کپی شد.',
 dev:'ارسال پیام به سازنده',devd:'نظر یا مشکل خود را بنویسید.',devp:'متن پیام…',devn:'نام (اختیاری)',devs:'پیام از مرکز خدمات NA',send:'ارسال',
 y:'سال',m:'ماه',d:'روز',calc:'محاسبه',save:'💾 ذخیره',del:'🗑 حذف تاریخ',saved:'تاریخ ذخیره شد ✅',fut:'⚠️ تاریخ در آینده است.',first:'امروز اولین روز شماست',total:'مجموع',days:'روز',startd:'شروع پاکی',foot:'هر روز پاکی یک پیروزی است 🌱🙏',ms:'🎉 تبریک! امروز {x} پاکی شماست.',
 nextjft:'پیام بعدی',jfttitle:'🌱 پیام امید امروز'},
 en:{title:'NA Services & Resources Hub 🌐🤝',sub:'Your companion on the path of recovery 🌱',
 inp:'In-person meetings',clean:'Clean time counter',email:'NA World Services',iran:'NA Iran Regional Council',apf:'APF Regional Council',edm:'EDM Regional Council',wso:'NA Iran Service Office',
-naorg:'NA World Services Website',wsoiran:'Iran World Service Office Site',jft:'Message of Hope',
+naorg:'NA World Services Website',contactwb:'Contact World Board',wsoiran:'Iran World Service Office Site',jft:'Message of Hope',
 back:'🔙 Back',cp:'📋 Copy email',cpd:'✅ Copied',ogm:'🌐 Send with Gmail',cls:'Close',mhint:'If Gmail did not open, copy the address.',lcp:'Link copied.',
 dev:'Message developer',devd:'Write your feedback.',devp:'Your message…',devn:'Name (optional)',devs:'Message from NA Services app',send:'Send',
 y:'Year',m:'Month',d:'Day',calc:'Calculate',save:'💾 Save',del:'🗑 Delete date',saved:'Date saved ✅',fut:'⚠️ Date is in the future.',first:'Today is your first day',total:'Total',days:'days',startd:'Clean date',foot:'Every clean day is a victory 🌱🙏',ms:'🎉 Today is {x} of your clean time.',
@@ -286,8 +296,6 @@ const JFT=[
 "پاکی آزادی است. من آزادی را انتخاب می‌کنم."
 ];
 
-const EM=[['General info','fsmail@na.org'],['Customer service','customer_service@na.org'],['World Board','worldboard@na.org'],['Human Resources','hrp@na.org'],['Public Relations','pr@na.org'],['Hospitals & Institutions','handi@na.org'],['Website','webmaster@na.org'],['Events','events@na.org'],['NA Way Magazine','naway@na.org'],['Contributions','contributions@na.org'],['Jobs','jobs@na.org']];
-const EMFA=['اطلاعات عمومی و فلووشیپ','خدمات مشتری','هیئت جهانی','منابع انسانی','روابط عمومی','بیمارستان‌ها و موسسات','وب‌سایت','رویدادها','مجله The NA Way','کمک‌های مالی','فرصت‌های شغلی'];
 const DEVMAIL='NAServiceCenter@gmail.com';
 
 const V=$('#v');
@@ -317,8 +325,8 @@ home(){
     <button class="tile c3" onclick="go('email')"><span>✉️</span><b>${t('email')}</b></button>
     <button class="tile c4" onclick="go('dev')"><span>🤫</span><b>${t('dev')}</b></button>
     <button class="tile c5" onclick="openSite('https://nairan.org/fa')"><span>🌐</span><b>${t('iran')}</b></button>
-    <button class="tile c6" onclick="openSite('https://fa.apfna.org/')"><span>🌏</span><b>${t('apf')}</b></button>
-    <button class="tile c7" onclick="openSite('https://edmna.org/')"><span>🌍</span><b>${t('edm')}</b></button>
+    <button class="tile c6 sm" onclick="openSite('https://fa.apfna.org/')"><span>🌏</span><b>${t('apf')}</b></button>
+    <button class="tile c7 sm" onclick="openSite('https://edmna.org/')"><span>🌍</span><b>${t('edm')}</b></button>
     <button class="tile c8" onclick="mailSheet('info@wsoiran.org')"><span>📧</span><b>${t('wso')}</b></button>
     <button class="tile c9" onclick="openSite('https://na.org/')"><span>🏛️</span><b>${t('naorg')}</b></button>
     <button class="tile c10" onclick="openSite('https://wsoiran.org/')"><span>🇮🇷</span><b>${t('wsoiran')}</b></button>
@@ -366,7 +374,20 @@ clean(){
   if(s)show(new Date(s.date+'T00:00:00Z'),$('#saved'),true);
 },
 email(){
-  V.innerHTML=backBtn()+EM.map((e,i)=>`<button class="tile c3" style="text-align:start;margin-bottom:12px;width:100%;padding:16px" onclick="mailSheet('${e[1]}')"><b style="font-size:1rem">✉️ ${L=='fa'?EMFA[i]:e[0]}</b><div style="opacity:.9;font-size:.82rem;margin-top:4px">${e[1]}</div></button>`).join('');
+  V.innerHTML=backBtn()+`
+    <div class="card" style="padding:16px">
+      <h3 style="text-align:center;margin-bottom:14px">✉️ ${t('email')}</h3>
+      <div class="grid single" style="gap:16px">
+        <button class="tile c9" onclick="openSite('https://na.org/')">
+          <span>🌐</span>
+          <b>${t('naorg')}</b>
+        </button>
+        <button class="tile c3" onclick="mailSheet('wb@na.org')">
+          <span>📧</span>
+          <b>${t('contactwb')}</b>
+        </button>
+      </div>
+    </div>`;
 },
 dev(){
   V.innerHTML=backBtn()+`<div class="card"><h3>🤫 ${t('dev')}</h3><p class="mu">${t('devd')}</p><textarea id="dm" rows="6" placeholder="${t('devp')}"></textarea>
@@ -398,11 +419,31 @@ function openSite(url){
   try{const w=window.open(url,'_blank');if(w)return}catch(e){}
   copyQuiet(url);toast(t('lcp'));
 }
-function go(v){history.replaceState(0,'','#'+v);views[v]();scrollTo(0,0)}
+
+/* مدیریت ناوبری و دکمه بازگشت گوشی (رفع بیرون‌پریدن از برنامه) */
+function go(v, fromPop){
+  if(!(v in views)) v='home';
+  if(!fromPop){
+    if(location.hash.slice(1)!==v){
+      history.pushState({v:v}, '', '#'+v);
+    }
+  }
+  views[v]();
+  scrollTo(0,0);
+}
+window.addEventListener('popstate', ()=>{
+  const v=location.hash.slice(1)||'home';
+  go(v in views?v:'home', true);
+});
+
 function applyLang(){
   document.documentElement.lang=L;document.documentElement.dir=L=='fa'?'rtl':'ltr';
   $('#t_title').textContent=t('title');$('#t_sub').textContent=t('sub');$('#lg').textContent=L=='fa'?'English':'فارسی';
-  document.title=t('title');msCheck();go(location.hash.slice(1)in views?location.hash.slice(1):'home');
+  document.title=t('title');msCheck();
+  const initV=location.hash.slice(1) in views?location.hash.slice(1):'home';
+  history.replaceState({v:initV}, '', '#'+initV);
+  views[initV]();
+  scrollTo(0,0);
 }
 $('#lg').onclick=()=>{L=L=='fa'?'en':'fa';localStorage.setItem('lang',L);applyLang()};
 $('#th').onclick=()=>{const d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=c=='dark'?'light':'dark'};
