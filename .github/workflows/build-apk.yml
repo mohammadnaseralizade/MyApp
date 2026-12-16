@@ -47,18 +47,19 @@ jobs:
           npm install @capacitor/assets --save-dev
           npx capacitor-assets generate --android
 
-      - name: Configure Gradle Mirrors
+      - name: Configure Gradle Network
         run: |
-          python3 - << 'EOF'
-          p = 'android/build.gradle'
-          with open(p, 'r', encoding='utf-8') as f:
-              s = f.read()
-          if 'aliyun.com' not in s:
-              s = s.replace('google()', 'maven { url "https://maven.aliyun.com/repository/google" }\n        google()')
-              s = s.replace('mavenCentral()', 'maven { url "https://maven.aliyun.com/repository/public" }\n        mavenCentral()')
-          with open(p, 'w', encoding='utf-8') as f:
-              f.write(s)
+          cat >> android/gradle.properties << 'EOF'
+          org.gradle.internal.http.connectionTimeout=120000
+          org.gradle.internal.http.socketTimeout=120000
+          systemProp.org.gradle.internal.repository.max.retries=10
+          systemProp.org.gradle.internal.repository.initial.backoff=1000
           EOF
+
+      - name: Add Gradle Mirrors
+        run: |
+          sed -i 's|google()|maven { url "https://maven.aliyun.com/repository/google" }\n        google()|' android/build.gradle
+          sed -i 's|mavenCentral()|maven { url "https://maven.aliyun.com/repository/public" }\n        mavenCentral()|' android/build.gradle
 
       - name: Setup Keystore
         run: |
@@ -73,10 +74,10 @@ jobs:
           sed -i 's/buildTypes {/buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }/' android/app/build.gradle
 
       - name: Build Release APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleRelease --stacktrace --no-daemon
+        uses: gradle/gradle-build-action@v3
+        with:
+          arguments: assembleRelease
+          build-root-directory: android
 
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
