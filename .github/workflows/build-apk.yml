@@ -1,5 +1,82 @@
-- name: Setup Keystore
-  run: |
-    echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-release-key.jks
-    mkdir -p android/app
-    cp my-release-key.jks android/app/release-key.jks
+name: Build Signed Release APK
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Prepare Web Directory
+        run: |
+          mkdir -p www
+          cp -r * www/ || true
+          rm -rf www/www
+
+      - name: Install Capacitor 6
+        run: |
+          npm install -g @capacitor/cli@6 @capacitor/core@6
+          npm init -y
+          npm install @capacitor/android@6
+
+      - name: Init Capacitor and Generate Icon
+        run: |
+          npx cap init "NA_Service_Center" com.naservicecenter.app --web-dir www
+          npx cap add android
+          
+          # --- تنظیم نسخه اندروید روی API 34 ---
+          sed -i 's/compileSdkVersion = .*/compileSdkVersion = 34/g' android/variables.gradle
+          sed -i 's/targetSdkVersion = .*/targetSdkVersion = 34/g' android/variables.gradle
+          
+          npx cap sync
+          mkdir -p resources
+          cp icon.png resources/icon.png
+          npm install @capacitor/assets --save-dev
+          npx capacitor-assets generate --android
+
+      # --- تنظیمات امضای دیجیتال (Release) ---
+      - name: Setup Keystore
+        run: |
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-release-key.jks
+          else
+            keytool -genkeypair -v -keystore my-release-key.jks \
+              -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass 123456 -keypass 123456 \
+              -dname "CN=NA Service, OU=NA, O=NA, L=Tehran, C=IR"
+          fi
+          mkdir -p android/app
+          cp my-release-key.jks android/app/release-key.jks
+
+      - name: Inject Signing Config
+        run: |
+          sed -i 's/android {/android {\n    signingConfigs {\n        release {\n            storeFile file("release-key.jks")\n            storePassword "123456"\n            keyAlias "my-key-alias"\n            keyPassword "123456"\n        }\n    }/' android/app/build.gradle
+          sed -i 's/buildTypes {/buildTypes {\n        release {\n            signingConfig signingConfigs.release\n        }/' android/app/build.gradle
+
+      - name: Build Release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NA_Service_Center-Release-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
