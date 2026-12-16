@@ -36,6 +36,11 @@ jobs:
           npm install @capacitor/android@6
 
       - name: Init Capacitor and Generate Icon
+- name: Configure Gradle Mirrors
+  run: |
+    # جایگزینی مخازن با آینه
+    sed -i 's|mavenCentral()|maven { url "https://maven.aliyun.com/repository/public" }|g' android/build.gradle
+    sed -i 's|google()|maven { url "https://maven.aliyun.com/repository/google" }|g' android/build.gradle
         run: |
           npx cap init "NA_Service_Center" com.naservicecenter.app --web-dir www
           npx cap add android
